@@ -1,0 +1,8 @@
+{
+  "scope": "跨实例缓存一致性失效处理器，基于键版本号裁决失效消息，仅当 msg_ver >= local_ver 时失效并推进版本，忽略乱序旧消息。",
+  "domain": "本地版本 1..3、消息版本 0..4 与键存在状态共 32 组一致性失效。",
+  "mutant": [
+    "    if msg_ver >= c.ver[key] {",
+    "    if msg_ver > c.ver[key] {"
+  ]
+}
