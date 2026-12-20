@@ -1,6 +1,6 @@
 # k-cache-coherent
 
-K0698 · 跨实例失效通知 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0698 · 跨实例失效通知 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 跨实例缓存一致性失效处理器，基于键版本号裁决失效消息，仅当 msg_ver >= local_ver 时失效并推进版本，忽略乱序旧消息。
 
@@ -11,7 +11,7 @@ K0698 · 跨实例失效通知 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_coherent;`：
 
 ```sh
-k add kense-labs/k-cache-coherent --version "^0.1.0"
+k add kense-labs/k-cache-coherent --version "^0.1.1"
 k lock
 k audit
 ```
