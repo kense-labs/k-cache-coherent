@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_coherent_core;
 
 import std;
 

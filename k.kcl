@@ -1,6 +1,6 @@
 package {
     name = "cache_coherent"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0698 K 跨实例失效通知 (数据与存储 / 缓存策略)"

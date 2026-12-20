@@ -1,7 +1,7 @@
 namespace cache_coherent;
 
 import std;
-import .internal.core;
+import .internal.cache_coherent_core;
 
 struct CoherentNode {
     live: bool[8] = [false; 8],
@@ -29,6 +29,6 @@ fn apply_invalidation(c: CoherentNode&, key: i64, msg_ver: i64) -> InvalReply {
         c.ver[key] = msg_ver;
         return InvalReply { ok: true, rc: 0, applied: true, new_ver: msg_ver };
     }
-    let _stale = !core::is_newer_or_equal(msg_ver, c.ver[key]);
+    let _stale = !cache_coherent_core::is_newer_or_equal(msg_ver, c.ver[key]);
     return InvalReply { ok: true, rc: 0, applied: false, new_ver: c.ver[key] };
 }
