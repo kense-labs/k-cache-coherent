@@ -15,12 +15,12 @@ struct InvalReply {
     new_ver: i64  = 0,
 }
 
-fn coherent_diagnostic(rc: i64) -> const u8[:] {
+inline fn coherent_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid key slot or message version";
 }
 
-fn apply_invalidation(c: CoherentNode&, key: i64, msg_ver: i64) -> InvalReply {
+inline fn apply_invalidation(c: CoherentNode&, key: i64, msg_ver: i64) -> InvalReply {
     if key < 0 || key >= 8 || msg_ver <= 0 {
         return InvalReply { ok: false, rc: 1, applied: false, new_ver: 0 };
     }
